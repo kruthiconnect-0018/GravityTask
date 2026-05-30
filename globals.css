@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #F4F3EF;
+  --bg-sage: #A3B899;
+  --bg-yellow: #FCE22A;
+  --bg-mint: #CCFFCC;
+  --bg-card: #FFFFFF;
+  --matrix-green: #4AF626;
+  --pure-black: #000000;
+  --text-primary: #000000;
+  --border-color: #000000;
+  --shadow-color: #000000;
+}
+
+.dark {
+  --bg-cream: #121212;
+  --bg-sage: #1E281C;
+  --bg-yellow: #5E5000;
+  --bg-mint: #113614;
+  --bg-card: #1C1C1C;
+  --matrix-green: #4AF626;
+  --pure-black: #000000;
+  --text-primary: #F4F3EF;
+  --border-color: #F4F3EF;
+  --shadow-color: #FCE22A;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Neo-Brutalist utility classes to overlay theme modifications */
+* {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary);
+}
+
+/* Bypass global styles inside the terminal monitor panel (it should ALWAYS be black and matrix green) */
+.terminal-block, .terminal-block * {
+  background-color: #000000 !important;
+  color: #4AF626 !important;
+  border-color: #4AF626 !important;
+}
+
+/* Override standard button/input/select/textarea default text color */
+button, input, select, textarea {
+  color: var(--text-primary);
+}
+
+.text-white {
+  color: #FFFFFF !important;
+}
+
+.bg-black {
+  background-color: var(--text-primary) !important;
+}
+
+.text-black {
+  color: var(--border-color) !important;
+}
+
+.text-gray-500 {
+  color: #888888 !important;
+}
+
+.text-gray-600 {
+  color: #aaaaaa !important;
+}
+
+.text-gray-700 {
+  color: #cccccc !important;
+}
+
+.text-gray-800 {
+  color: #dddddd !important;
+}
+
+.bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+/* Custom WebKit Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+  border-left: 3px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-primary);
+  border: 2px solid var(--bg-cream);
+}
+
+/* Telemetry Terminal Scrollbars */
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #000000;
+  border-left: 1px solid #4AF626;
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #4AF626;
+  border: 1px solid #000000;
+}
+
+/* Terminal Cursor animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: blink 1s infinite;
+  background-color: #4AF626 !important;
+}

@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+pydantic
+# google-antigravity==1.0.0
